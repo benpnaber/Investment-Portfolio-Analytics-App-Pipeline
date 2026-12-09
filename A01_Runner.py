@@ -15,12 +15,7 @@ scripts = ['A02_Parser.py', 'A03_DataAnalyzer.py']
 for script in scripts:
     result = subprocess.run([sys.executable, script], capture_output = True, text = True)
 
+    # Provide the system with an ability to raise an error if any of the scripts fail 
     if result.returncode != 0:
-        print(f'The {script} failed. Stopping pipeline')
-
-        # Display the actual error
-        print('Error Message: ')
-        print(result.stderr)
-
-        # Break the loop
-        break
+        error_msg = f'The {script} failed (exit code {result.returncode}):\n{result.stderr}'
+        raise RuntimeError(error_msg)
